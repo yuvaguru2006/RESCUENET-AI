@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { disasterApi } from '../../api/client';
+import { disasterApi, resolveMediaUrl } from '../../api/client';
 import { SeverityBadge } from '../common/SeverityBadge';
 import { ShieldCheck, RefreshCw, ExternalLink, UserCheck, AlertOctagon } from 'lucide-react';
 
@@ -129,11 +129,11 @@ export const CitizenReportsReview = ({ onStatusUpdated }) => {
                     {sub.image_url ? (
                       <button
                         type="button"
-                        onClick={() => setActiveModalImage(`http://localhost:8000${sub.image_url}`)}
+                        onClick={() => setActiveModalImage(resolveMediaUrl(sub.image_url))}
                         className="group relative inline-block rounded overflow-hidden border border-slate-700 hover:border-blue-500 transition"
                       >
                         <img
-                          src={`http://localhost:8000${sub.image_url}`}
+                          src={resolveMediaUrl(sub.image_url)}
                           alt="Incident evidence"
                           className="w-14 h-10 object-cover"
                         />

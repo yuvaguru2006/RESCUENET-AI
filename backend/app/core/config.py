@@ -4,8 +4,8 @@ from pathlib import Path
 # Paths
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 APP_DIR = BASE_DIR / "app"
-DATA_DIR = BASE_DIR / "data"
-ML_ARTIFACTS_DIR = APP_DIR / "ml" / "artifacts"
+DATA_DIR = Path(os.getenv("DATA_DIR", str(BASE_DIR / "data")))
+ML_ARTIFACTS_DIR = Path(os.getenv("ML_ARTIFACTS_DIR", str(APP_DIR / "ml" / "artifacts")))
 UPLOADS_DIR = DATA_DIR / "uploads"
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -14,7 +14,7 @@ UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Database
 TESTING = os.getenv("TESTING", "0") == "1"
-DB_NAME = "rescuenet_test.db" if TESTING else "rescuenet.db"
+DB_NAME = os.getenv("DB_NAME", "rescuenet_test.db" if TESTING else "rescuenet.db")
 DB_PATH = DATA_DIR / DB_NAME
 DATABASE_URL = f"sqlite:///{DB_PATH}"
 

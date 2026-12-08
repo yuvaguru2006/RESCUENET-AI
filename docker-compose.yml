@@ -1,0 +1,45 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rescuenet-backend
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      - DATA_DIR=/app/data
+      - TESTING=0
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Bind mount preserves existing SQLite database (rescuenet.db) and uploaded evidence (uploads/)
+      - ./backend/data:/app/data
+    networks:
+      - rescuenet-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=5)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    container_name: rescuenet-frontend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - rescuenet-network
+    restart: unless-stopped
+
+networks:
+  rescuenet-network:
+    driver: bridge

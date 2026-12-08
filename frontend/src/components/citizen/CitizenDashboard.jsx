@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { disasterApi } from '../../api/client';
+import { disasterApi, resolveMediaUrl } from '../../api/client';
 import { SeverityBadge } from '../common/SeverityBadge';
 import {
   AlertOctagon,
@@ -604,7 +604,7 @@ export const CitizenDashboard = ({ user, alerts = [], onReportSubmitted }) => {
                     <div className="flex items-center gap-2">
                       <span className="text-slate-500 text-[10px]">EVIDENCE PHOTO:</span>
                       <a
-                        href={`http://localhost:8000${report.image_url}`}
+                        href={resolveMediaUrl(report.image_url)}
                         target="_blank"
                         rel="noreferrer"
                         className="text-blue-400 hover:text-blue-300 underline text-xs"
